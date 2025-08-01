@@ -4,7 +4,11 @@
     "allow": [
       "Bash(npm install:*)",
       "Bash(mkdir:*)",
-      "Bash(npm start)"
+      "Bash(npm start)",
+      "Bash(npm test:*)",
+      "Bash(ls:*)",
+      "Bash(npm ls:*)",
+      "Bash(rm:*)"
     ],
     "deny": []
   }
