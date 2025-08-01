@@ -11,7 +11,7 @@ import './App.css';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/push-demo">
       <div className="App">
         <Navbar />
         <main className="main-content">
