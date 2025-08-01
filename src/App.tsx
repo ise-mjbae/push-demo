@@ -1,25 +1,32 @@
 import React from 'react';
-import logo from './logo.svg';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import GroupList from './pages/GroupList';
+import GroupCreate from './pages/GroupCreate';
+import OrganizationList from './pages/OrganizationList';
+import NotificationList from './pages/NotificationList';
+import NotificationCreate from './pages/NotificationCreate';
+import NotificationDetail from './pages/NotificationDetail';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <Navbar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Navigate to="/groups" replace />} />
+            <Route path="/groups" element={<GroupList />} />
+            <Route path="/groups/create" element={<GroupCreate />} />
+            <Route path="/organizations" element={<OrganizationList />} />
+            <Route path="/notifications" element={<NotificationList />} />
+            <Route path="/notifications/create" element={<NotificationCreate />} />
+            <Route path="/notifications/:id" element={<NotificationDetail />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
 
