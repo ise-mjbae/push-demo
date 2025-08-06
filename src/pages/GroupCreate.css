@@ -1,7 +1,7 @@
 .group-create-page {
-  padding: 20px;
-  max-width: 800px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 20px;
 }
 
 .page-header {
@@ -9,27 +9,34 @@
 }
 
 .page-header h1 {
-  margin: 0;
   color: #333;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
 }
 
 .group-form {
   background: white;
   border-radius: 8px;
-  padding: 30px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  overflow: hidden;
 }
 
 .form-section {
-  margin-bottom: 40px;
+  padding: 30px;
+  border-bottom: 1px solid #eee;
+}
+
+.form-section:last-child {
+  border-bottom: none;
 }
 
 .form-section h2 {
-  margin: 0 0 20px 0;
   color: #333;
-  font-size: 18px;
-  border-bottom: 2px solid #f0f0f0;
-  padding-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
 }
 
 .form-group {
@@ -38,9 +45,9 @@
 
 .form-group label {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
   font-weight: 500;
-  color: #333;
+  color: #555;
 }
 
 .form-group input,
@@ -48,8 +55,9 @@
   width: 100%;
   padding: 12px;
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 14px;
+  transition: border-color 0.2s;
   box-sizing: border-box;
 }
 
@@ -57,70 +65,101 @@
 .form-group textarea:focus {
   outline: none;
   border-color: #007bff;
-  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* 탭 메뉴 스타일 */
+.tab-menu {
+  display: flex;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #666;
+}
+
+.tab-button:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: #007bff;
+}
+
+.tab-button.active {
+  background: #007bff;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+/* 탭 컨텐츠 */
+.tab-content {
+  min-height: 300px;
 }
 
 .search-box {
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .search-box input {
   width: 100%;
-  padding: 12px;
+  padding: 12px 16px;
   border: 1px solid #ddd;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 14px;
+  background: #f8f9fa;
   box-sizing: border-box;
 }
 
-.selected-count {
-  margin-bottom: 15px;
-  font-weight: 500;
-  color: #007bff;
+.search-box input:focus {
+  outline: none;
+  border-color: #007bff;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
+/* 조직 목록 */
 .organization-list {
   max-height: 400px;
   overflow-y: auto;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 1px solid #eee;
+  border-radius: 6px;
 }
 
 .organization-item {
   display: flex;
   align-items: center;
-  padding: 12px;
+  justify-content: space-between;
+  padding: 12px 16px;
   border-bottom: 1px solid #f0f0f0;
-  cursor: pointer;
   transition: background-color 0.2s;
-}
-
-.organization-item:hover {
-  background-color: #f8f9fa;
-}
-
-.organization-item.selected {
-  background-color: #e3f2fd;
 }
 
 .organization-item:last-child {
   border-bottom: none;
 }
 
-.organization-item input[type="checkbox"] {
-  margin-right: 12px;
-  width: auto;
+.organization-item:hover {
+  background: #f8f9fa;
 }
 
 .organization-info {
-  flex-grow: 1;
-  cursor: pointer;
+  flex: 1;
 }
 
 .organization-name {
   font-weight: 500;
   color: #333;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .organization-details {
@@ -128,44 +167,290 @@
   color: #666;
 }
 
-.no-results {
-  text-align: center;
-  padding: 40px 20px;
+/* 사용자 목록 */
+.user-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s;
+}
+
+.user-item:last-child {
+  border-bottom: none;
+}
+
+.user-item:hover {
+  background: #f8f9fa;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.user-details {
+  font-size: 12px;
   color: #666;
 }
 
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #f0f0f0;
+/* 엑셀 업로드 */
+.excel-upload-section {
+  text-align: center;
 }
 
-.btn {
+.upload-guide {
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.upload-guide h4 {
+  color: #333;
+  margin: 0 0 15px 0;
+  font-size: 16px;
+}
+
+.upload-guide ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.upload-guide li {
+  margin-bottom: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.upload-area {
+  padding: 40px;
+  border: 2px dashed #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+  transition: all 0.2s;
+}
+
+.upload-area:hover {
+  border-color: #007bff;
+  background: #f0f8ff;
+}
+
+.upload-btn {
+  font-size: 16px;
   padding: 12px 24px;
+}
+
+/* 선택된 대상 목록 */
+.no-targets {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-style: italic;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.selected-targets {
+  display: grid;
+  gap: 12px;
+}
+
+.target-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #007bff;
+  transition: all 0.2s;
+}
+
+.target-item:hover {
+  background: #e9ecef;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.target-info {
+  flex: 1;
+}
+
+.target-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.target-type {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.target-type.organization {
+  color: #28a745;
+}
+
+.target-type.user {
+  color: #007bff;
+}
+
+.target-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.target-details {
+  font-size: 12px;
+  color: #666;
+}
+
+/* 버튼 스타일 */
+.btn {
+  padding: 8px 16px;
   border: none;
   border-radius: 4px;
-  cursor: pointer;
   font-size: 14px;
   font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
 }
 
 .btn-primary {
-  background-color: #007bff;
+  background: #007bff;
   color: white;
 }
 
 .btn-primary:hover {
-  background-color: #0056b3;
+  background: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
 }
 
 .btn-secondary {
-  background-color: #6c757d;
+  background: #6c757d;
   color: white;
 }
 
 .btn-secondary:hover {
-  background-color: #545b62;
+  background: #545b62;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(108, 117, 125, 0.3);
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #bd2130;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.btn-outline-primary {
+  background: transparent;
+  color: #007bff;
+  border: 1px solid #007bff;
+}
+
+.btn-outline-primary:hover {
+  background: #007bff;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+/* 폼 액션 */
+.form-actions {
+  padding: 30px;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.form-actions .btn {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .group-create-page {
+    padding: 10px;
+  }
+  
+  .form-section {
+    padding: 20px;
+  }
+  
+  .tab-menu {
+    flex-direction: column;
+  }
+  
+  .tab-button {
+    margin-bottom: 4px;
+  }
+  
+  .target-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+}
+
+/* 스크롤바 스타일 */
+.organization-list::-webkit-scrollbar,
+.user-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.organization-list::-webkit-scrollbar-track,
+.user-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.organization-list::-webkit-scrollbar-thumb,
+.user-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.organization-list::-webkit-scrollbar-thumb:hover,
+.user-list::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
 }
